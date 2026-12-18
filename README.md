@@ -2,7 +2,6 @@
 
 [![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://go.dev/)
 [![wtfutil](https://img.shields.io/badge/wtfutil-module-blueviolet?style=flat)](https://github.com/wtfutil/wtf)
-[![Go Report Card](https://goreportcard.com/badge/github.com/leonid/macronx-wtfutil-module)](https://goreportcard.com/report/github.com/leonid/macronx-wtfutil-module)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Real-time Macronx inbox triage counts (`Unprocessed`, `Processed`, and `Archived`) right inside your [`wtfutil`](https://github.com/wtfutil/wtf) terminal dashboard.**
