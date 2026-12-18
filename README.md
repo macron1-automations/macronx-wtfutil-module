@@ -1,17 +1,42 @@
 # macronx-wtfutil-module
 
-A `wtfutil` module that displays Macronx inbox item counts (**Unprocessed**, **Processed**, and **Archived**) from `GET /api/v1/inboxes`.
+[![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://go.dev/)
+[![wtfutil](https://img.shields.io/badge/wtfutil-module-blueviolet?style=flat)](https://github.com/wtfutil/wtf)
+[![Go Report Card](https://goreportcard.com/badge/github.com/leonid/macronx-wtfutil-module)](https://goreportcard.com/report/github.com/leonid/macronx-wtfutil-module)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-## How It Works
+**Real-time Macronx inbox triage counts (`Unprocessed`, `Processed`, and `Archived`) right inside your [`wtfutil`](https://github.com/wtfutil/wtf) terminal dashboard.**
 
-The module consists of three components under `modules/macronx/`:
+Keep tabs on your Macronx inbox at a glance without leaving your terminal—featuring color-coded status counts, YAML + environment variable configuration, and one-keystroke manual refresh (`r`).
 
-- **API Client (`client.go`)**: Sends `GET <apiURL>/api/v1/inboxes` with `Authorization: Bearer <apiToken>` and `Accept: application/json` (10-second HTTP timeout). It decodes the JSON array of inbox items and tallies each item into one of three buckets:
-  - **Archived** (`archived: true`)
-  - **Processed** (`processed: true` and not archived)
-  - **Unprocessed** (all other items)
-- **Settings (`settings.go`)**: Loads `apiURL` and `apiToken` from `~/.config/wtf/config.yml`, falling back to the `MACRONX_API_URL` and `MACRONX_API_TOKEN` environment variables if not set in YAML.
-- **Widget (`widget.go`)**: Renders a `wtfutil` `TextWidget` (default title `Macronx`) displaying color-coded counts (`Unprocessed`, `Processed`, `Archived`), or an error message if the API request fails. Pressing `r` while the widget is focused triggers a manual refresh.
+## Preview
+
+```text
+┌─ Macronx ───────────────────────┐
+│                                 │
+│  Unprocessed:  12               │
+│  Processed:    48               │
+│  Archived:     134              │
+│                                 │
+└─────────────────────────────────┘
+```
+
+## Features
+
+- **Real-time inbox triage**: Fetches `GET /api/v1/inboxes` and buckets items into **Unprocessed**, **Processed**, and **Archived**.
+- **Flexible configuration**: Configure `apiURL` and `apiToken` in `~/.config/wtf/config.yml` or fall back to `MACRONX_API_URL` and `MACRONX_API_TOKEN` environment variables.
+- **Resilient & responsive**: 10-second HTTP timeout with clear in-widget error reporting if the API is unreachable.
+- **Keyboard-first**: Press `r` while the widget is focused to trigger an immediate manual refresh.
+
+## Architecture
+
+The module is cleanly structured under `modules/macronx/`:
+
+| File | Responsibility |
+| --- | --- |
+| `client.go` | Sends `GET <apiURL>/api/v1/inboxes` with `Authorization: Bearer <apiToken>` and `Accept: application/json` (10s timeout). Decodes the JSON array and tallies items into **Archived** (`archived: true`), **Processed** (`processed: true` and not archived), and **Unprocessed** (all others). |
+| `settings.go` | Loads `apiURL` and `apiToken` from `~/.config/wtf/config.yml`, falling back to `MACRONX_API_URL` and `MACRONX_API_TOKEN` if unset in YAML. |
+| `widget.go` | Renders a `wtfutil` `TextWidget` (default title `Macronx`) with color-coded counts or an error message, and binds `r` for manual refresh. |
 
 ## Installation
 
@@ -22,7 +47,7 @@ The module consists of three components under `modules/macronx/`:
 
 ### Option A: Automated Install Script
 
-This repository includes `scripts/install-into-wtfutil.sh` to sync the module into your local `wtfutil` checkout, run tests, and install the `wtf` binary:
+Use `scripts/install-into-wtfutil.sh` to sync the module into your local `wtfutil` checkout, run tests, and install the `wtf` binary:
 
 1. **Register the module in `wtfutil`** (one-time setup):
    Ensure `"github.com/wtfutil/wtf/modules/macronx"` is imported and registered in `<wtfutil>/app/widget_maker.go`.
@@ -80,3 +105,16 @@ Run the module unit tests in this repository:
 ```bash
 go test ./...
 ```
+
+## Contributing
+
+Contributions are welcome! To contribute:
+
+1. Fork the repository and create a feature branch (`git checkout -b feat/my-change`).
+2. Make your changes and add/update tests.
+3. Verify all tests pass with `go test ./...`.
+4. Open a pull request describing your changes.
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
