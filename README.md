@@ -4,7 +4,7 @@
 [![wtfutil](https://img.shields.io/badge/wtfutil-module-blueviolet?style=flat)](https://github.com/wtfutil/wtf)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Real-time Macronx inbox triage counts (`Unprocessed`, `Processed`, and `Archived`) right inside your [`wtfutil`](https://github.com/wtfutil/wtf) terminal dashboard.**
+**Real-time MacronX inbox triage counts (`Unprocessed`, `Processed`, and `Archived`) right inside your [`wtfutil`](https://github.com/wtfutil/wtf) terminal dashboard.**
 
 Keep tabs on your Macronx inbox at a glance without leaving your terminal—featuring color-coded status counts, YAML + environment variable configuration, and one-keystroke manual refresh (`r`).
 
