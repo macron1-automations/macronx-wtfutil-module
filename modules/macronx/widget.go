@@ -45,15 +45,26 @@ func (widget *Widget) display(counts InboxCounts, err error) {
 			return title, fmt.Sprintf("[red]Error: %v[white]", err), false
 		}
 
-		content := fmt.Sprintf(
-			" [yellow]Unprocessed:[white] %d\n [green]Processed:[white]   %d\n [gray]Archived:[white]    %d",
-			counts.Unprocessed,
-			counts.Processed,
-			counts.Archived,
-		)
+		content := formatCounts(counts)
 
 		return title, content, false
 	})
+}
+
+func formatCount(n int) string {
+	if n == 0 {
+		return fmt.Sprintf("[gray](%d)[white]", n)
+	}
+	return fmt.Sprintf("[white](%d)[white]", n)
+}
+
+func formatCounts(counts InboxCounts) string {
+	return fmt.Sprintf(
+		" [orange]Unprocessed:[white] %s\n [green]Processed:[white]   %s\n [cyan]Archived:[white]    %s",
+		formatCount(counts.Unprocessed),
+		formatCount(counts.Processed),
+		formatCount(counts.Archived),
+	)
 }
 
 func (widget *Widget) initializeKeyboardControls() {
